@@ -1,0 +1,170 @@
+.year-page {
+  background: transparent;
+}
+
+.year-main {
+  width: min(100% - 80px, 1280px);
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.year-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 56px;
+}
+
+.year-copy {
+  min-width: 0;
+}
+
+.year-chapter {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.year-title {
+  margin: 10px 0 14px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.year-tagline {
+  margin: 0 0 38px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.year-section {
+  margin: 0 0 40px;
+}
+
+.year-section:last-child {
+  margin-bottom: 24px;
+}
+
+.year-section-label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.year-section-text {
+  max-width: 62ch;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.year-navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.year-navigation-button {
+  min-height: 48px;
+}
+
+.year-right {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.year-sticky {
+  position: sticky;
+  top: 88px;
+  height: calc(100vh - 88px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -40px;
+}
+
+.year-gallery {
+  position: relative;
+  flex: 1 1 100%;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  height: clamp(380px, 56vh, 520px);
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* DriftWall exposes utility-class tokens instead of BEM child hooks. */
+.year-gallery .drift-wall,
+.year-gallery .drift-wall > div,
+.year-gallery .drift-wall > div > div,
+.year-gallery .drift-wall > div > div > div,
+.year-gallery .drift-wall [class~="bg-[var(--surface)]"] {
+  background: transparent;
+}
+
+.year-gallery .drift-wall [class~="bg-[var(--surface)]"] {
+  box-shadow: none !important;
+}
+
+.year-gallery .drift-wall [class~="opacity-[0.42]"] {
+  opacity: 0.12 !important;
+}
+
+.year-gallery .drift-wall {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%) !important;
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%) !important;
+  mask-composite: intersect;
+}
+
+.year-gallery .drift-wall > div {
+  scale: 0.92;
+}
+
+.year-gallery .drift-wall .is-active [class~="opacity-[0.42]"],
+.year-gallery .drift-wall :focus-visible [class~="opacity-[0.42]"] {
+  opacity: 0 !important;
+}
+
+.year-gallery .drift-wall .is-active > span,
+.year-gallery .drift-wall :focus-visible > span {
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.6) !important;
+}
+
+@media (max-width: 900px) {
+  .year-main {
+    width: calc(100% - 40px);
+    padding: 36px 0 48px;
+  }
+
+  .year-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .year-sticky {
+    position: relative;
+    top: 0;
+    height: auto;
+    display: block;
+    margin-top: 0;
+  }
+
+  .year-gallery {
+    position: relative;
+    top: 0;
+    height: clamp(320px, 48vh, 400px);
+  }
+}
