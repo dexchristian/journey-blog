@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2250" viewBox="0 0 1600 2250">
+  <!-- I will replace this with my real design/photo (PNG or JPG, 1600x2250). -->
+  <rect width="1600" height="2250" fill="#ffffff"/>
+  <circle cx="800" cy="690" r="330" fill="#f2f2f2"/>
+  <circle cx="800" cy="690" r="292" fill="#e5e5e5"/>
+  <text x="800" y="1460" text-anchor="middle" fill="#0a0a0a" font-family="Georgia, serif" font-size="108">Dex Christian Alcantara</text>
+  <text x="800" y="1570" text-anchor="middle" fill="#0a0a0a" font-family="Arial, sans-serif" font-size="54">Computer Science Student</text>
+  <path d="M650 1660h300" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round"/>
+</svg>
