@@ -1,13 +1,9 @@
-const photos = ids =>
-  ids.map((id, index) => ({
-    image: `https://picsum.photos/id/${id}/600/400`,
-    title: `Photo ${index + 1}`,
-  }))
+import { collegeByYear } from './gallery.js'
 
-// Replace with my own photos in public/gallery/year1 ... year4, e.g. { image: '/gallery/year1/1.jpg', title: 'Orientation day' }. Use 9 to 12 landscape (3:2) photos per year.
 export const years = [
   {
     slug: 'first-year',
+    chapter: 1,
     title: 'First Year',
     tagline: 'Back to school, new to code.',
     prev: '/',
@@ -30,10 +26,11 @@ export const years = [
         text: 'My first year taught me that learning Computer Science takes time, effort, and curiosity. It became the foundation of my journey and motivated me to keep improving in the years ahead.',
       },
     ],
-    gallery: photos([1015, 1025, 1039, 1043, 1044, 1050, 1062, 1069, 1074, 1080, 1084, 106]),
+    gallery: collegeByYear[0],
   },
   {
     slug: 'second-year',
+    chapter: 2,
     title: 'Second Year',
     tagline: 'Code gets real.',
     prev: '/first-year',
@@ -56,10 +53,11 @@ export const years = [
         text: 'Second year turned my curiosity into real skills. It showed me that consistent practice, even in small amounts, leads to steady progress.',
       },
     ],
-    gallery: photos([110, 133, 164, 177, 180, 188, 200, 201, 211, 219, 237, 244]),
+    gallery: collegeByYear[1],
   },
   {
     slug: 'third-year',
+    chapter: 3,
     title: 'Third Year',
     tagline: 'Harder problems, bigger growth.',
     prev: '/second-year',
@@ -82,14 +80,15 @@ export const years = [
         text: 'This year helped me grow from a student who follows instructions into one who solves problems on his own. It gave me the confidence to take on a thesis and, later, real work experience.',
       },
     ],
-    gallery: photos([250, 256, 260, 274, 287, 292, 301, 306, 310, 318, 325, 334]),
+    gallery: collegeByYear[2],
   },
   {
     slug: 'fourth-year',
+    chapter: 4,
     title: 'Fourth Year',
     tagline: 'Thesis, research and the road to OJT.',
     prev: '/third-year',
-    next: '/ojt-1',
+    next: '/ojt/ojt-story-01',
     sections: [
       {
         label: '01 — the thesis',
@@ -108,6 +107,6 @@ export const years = [
         text: 'As the year ended, I felt ready to move from the classroom to a real workplace. My thesis and everything before it prepared me for the internship ahead.',
       },
     ],
-    gallery: photos([338, 342, 349, 355, 360, 367, 373, 380, 389, 395, 399, 401]),
+    gallery: collegeByYear[3],
   },
 ]
