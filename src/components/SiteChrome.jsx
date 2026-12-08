@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { years } from '../data/years.js'
 
 const ojtLinks = [
-  ['Story 1', '/ojt/story-1'],
-  ['Story 2', '/ojt/story-2'],
-  ['Story 3', '/ojt/story-3'],
+  ['Story 1', '/ojt/ojt-story-01'],
+  ['Story 2', '/ojt/ojt-story-02'],
+  ['Story 3', '/ojt/ojt-story-03'],
 ]
 
 function SiteLink({ href, children, onClick, ...props }) {
@@ -94,7 +94,11 @@ export function SiteHeader({ activePath = '/' }) {
             <SiteLink href="/reflection" onClick={closeMenu}>
               Reflection
             </SiteLink>
-            <SiteLink href="#contact" onClick={closeMenu}>
+            <SiteLink
+              href="/contact"
+              onClick={closeMenu}
+              aria-current={activePath === '/contact' ? 'page' : undefined}
+            >
               Contact
             </SiteLink>
           </nav>
@@ -110,7 +114,7 @@ export function SiteFooter() {
       <p>© 2026 Dex Christian Alcantara</p>
       <nav aria-label="Footer navigation">
         <SiteLink href="/">Home</SiteLink>
-        <SiteLink href="#contact">Contact</SiteLink>
+        <SiteLink href="/contact">Contact</SiteLink>
         <SiteLink href="#top">Back to top</SiteLink>
       </nav>
     </footer>

@@ -6,7 +6,7 @@ import './Home.css'
 
 const journeyLinks = [
   ...years.map(year => [year.title, `/${year.slug}`]),
-  ['OJT', '/ojt/story-1'],
+  ['OJT', '/ojt/ojt-story-01'],
   ['Reflection', '/reflection'],
 ]
 
