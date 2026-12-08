@@ -4,7 +4,7 @@ A personal blog documenting my Computer Science journey through college and on-t
 
 ## Technology
 
-React, Vite, three.js, WebGL
+React, Vite, reacbits WebGL
 
 ## Commands
 
