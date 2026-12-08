@@ -1,0 +1,141 @@
+.contact-page {
+  background: transparent;
+}
+
+.contact-main {
+  display: flex;
+  width: min(100% - 80px, 1280px);
+  min-height: calc(100vh - 80px);
+  align-items: center;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.contact-layout {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.contact-copy {
+  min-width: 0;
+}
+
+.contact-copy h1 {
+  margin: 0 0 18px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.contact-intro {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.contact-action {
+  min-height: 48px;
+}
+
+.contact-details {
+  margin: 40px 0 0;
+}
+
+.contact-detail-row {
+  display: grid;
+  min-height: 56px;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-detail-row dt {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
+.contact-detail-row dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.contact-detail-row dd a {
+  overflow-wrap: anywhere;
+}
+
+.contact-detail-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.copy-email-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.contact-photo-wrap {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.contact-photo {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  filter: grayscale(1);
+  object-fit: cover;
+  transition: filter 0.4s;
+}
+
+.contact-photo:hover {
+  filter: grayscale(0);
+}
+
+@media (max-width: 899px) {
+  .contact-main {
+    width: calc(100% - 40px);
+    min-height: auto;
+    padding: 40px 0 48px;
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .contact-photo-wrap {
+    justify-content: flex-start;
+  }
+
+  .contact-photo {
+    max-width: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-photo {
+    transition: none;
+  }
+}
