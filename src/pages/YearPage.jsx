@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import DriftWall from '../components/DriftWall.jsx'
 import { SiteFooter, SiteHeader } from '../components/SiteChrome.jsx'
-import { years } from '../data/years.js'
+import { TOTAL_CHAPTERS } from '../data/chapters.js'
 import './Home.css'
 import './YearPage.css'
 
@@ -27,13 +27,8 @@ function useElementSize() {
   return [elementRef, size]
 }
 
-function YearPage({ slug }) {
+function YearPage({ chapter }) {
   const [galleryRef, { width }] = useElementSize()
-  const yearIndex = years.findIndex(year => year.slug === slug)
-  const year = years[yearIndex]
-
-  if (!year) return null
-
   const columns = width > 0 && width < 420 ? 2 : 3
   const tileWidth =
     width > 0
@@ -44,17 +39,28 @@ function YearPage({ slug }) {
 
   return (
     <div className="journey-home year-page" id="top">
-      <SiteHeader activePath={`/${slug}`} />
+      <SiteHeader
+        activePath={
+          chapter.slug.startsWith('ojt-story-')
+            ? `/ojt/${chapter.slug}`
+            : `/${chapter.slug}`
+        }
+      />
 
       <main className="year-main">
         <div className="year-layout">
           <article className="year-copy">
-            <p className="year-chapter">Chapter {yearIndex + 1} of 10</p>
-            <h1 className="year-title">{year.title}</h1>
-            <p className="year-tagline">{year.tagline}</p>
+            <p className="year-chapter">
+              Chapter {chapter.chapter} of {TOTAL_CHAPTERS}
+            </p>
+            <h1 className="year-title">{chapter.title}</h1>
+            <p className={chapter.period ? 'year-tagline year-tagline-with-period' : 'year-tagline'}>
+              {chapter.tagline}
+            </p>
+            {chapter.period && <p className="year-period">{chapter.period}</p>}
 
             <div className="year-sections">
-              {year.sections.map(section => (
+              {chapter.sections.map(section => (
                 <section className="year-section" key={section.label}>
                   <p className="year-section-label">{section.label}</p>
                   <p className="year-section-text">{section.text}</p>
@@ -63,11 +69,11 @@ function YearPage({ slug }) {
             </div>
 
             <nav className="year-navigation" aria-label="Year navigation">
-              <a className="secondary-button year-navigation-button" href={year.prev}>
+              <a className="secondary-button year-navigation-button" href={chapter.prev}>
                 Previous
               </a>
-              <a className="start-button year-navigation-button" href={year.next}>
-                Next
+              <a className="start-button year-navigation-button" href={chapter.next}>
+                {chapter.nextLabel ?? 'Next'}
               </a>
             </nav>
           </article>
@@ -78,10 +84,10 @@ function YearPage({ slug }) {
                 ref={galleryRef}
                 className="year-gallery"
                 role="complementary"
-                aria-label={`${year.title} photo gallery`}
+                aria-label={`${chapter.title} photo gallery`}
               >
                 <DriftWall
-                  items={year.gallery}
+                  items={chapter.gallery}
                   columns={columns}
                   tileWidth={tileWidth}
                   tileHeight={tileHeight}

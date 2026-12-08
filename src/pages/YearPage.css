@@ -38,6 +38,16 @@
   font-size: 1.1rem;
 }
 
+.year-tagline-with-period {
+  margin-bottom: 4px;
+}
+
+.year-period {
+  margin: 0 0 38px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 .year-section {
   margin: 0 0 40px;
 }
